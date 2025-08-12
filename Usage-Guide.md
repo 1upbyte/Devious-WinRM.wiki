@@ -3,10 +3,7 @@
 [+] Devious-WinRM v1.2.0 by 1upbyte
                                                                                                                             
  Usage: dwrm [OPTIONS] HOST                                                                                                 
-                                                                                                                            
- Parse command line arguments and forward them to the terminal.                                                             
-                                                                                                                            
-                                                                                                                            
+                                                                
 ╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ *    host      TEXT  [default: None] [required]                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -27,6 +24,17 @@
 │ --help                    -h               Show this message and exit.                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
+
+## Highlight Features
+### Zero-confing Kerberos
+Devious-WinRM's initial reason for creation was due to how complicated Kerberos auth can be. With Devious-WinRM on most operating systems, it is as simple as setting your system time to the domain controller's and appending the `-k` flag to the command line. Devious-WinRM will automatically set the KRB5CONFIG, request a TGT/TGS, and use it for logon. If a valid TGT is already present in `klist`, it will be used. The only restriction is that using a cached TGS is not currently supported.
+
+### Easy in-memory .NET execution
+Any .NET binary can be ran directly in the Powershell process' memory using the [invoke](#invoke) command. This aids in bypassing AV detection and provides a quick-and-easy way to execute binaries without having to first manually upload them to the server. The main downside of in-memory execution is that the output from the program will not be streamed as it comes, with it instead being buffered until execution is done. For long-running programs such as WinPEAS, this can be a bit annoying, but the output will come eventually.
+
+### Local token upgrader
+Some commands, such as `Get-Service` or `qwinsta` will fail to execute via WinRM due to a permission error. Devious-WinRM leverages [RunasCs](https://github.com/antonioCoco/RunasCs) for an effortless way to get around this limitation of WinRM. Simply prepending the desired command with `localexec` will work.
+
 ## Commands
 ### `help`
 Show help information
