@@ -126,7 +126,7 @@ Oftentimes the bypass is not necessary and using `invoke` will do enough to evad
 Run a command with a local logon token. This is useful for commands such as 'Get-Service' which traditionally do not work via WinRM due using a network logon. 
 
 Under the hood, this command uses [RunasCs](https://github.com/antonioCoco/RunasCs) with a logon type of 9.
-``ps1
+```ps1
 usage: localexec [-h] [-t TIMEOUT] [-n] ...
 
 Run a command with a local token. This is useful for commands such as 'Get-Service' which usually do not work via WinRM.
